@@ -304,6 +304,50 @@ html.xfs-lock,html.xfs-lock body{overflow:hidden}
 @media (max-width:980px){.tgrid{grid-template-columns:1fr}.buy{position:static}}
 
 html:is([lang=ru],[lang=en]) .price-tag,html:is([lang=ru],[lang=en]) .trow em{display:inline-flex;flex-direction:row-reverse;align-items:baseline;gap:.3em;justify-self:end}
+
+/* boarding pass */
+.pass{position:sticky;top:96px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.14))}
+.pass-in{position:relative;border-radius:22px;overflow:hidden;background:var(--surface);color:var(--ink)}
+.pass-top{position:relative;padding:18px 22px 20px;color:#fff;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--accent2)));isolation:isolate;overflow:hidden}
+.pass-top::before{content:"";position:absolute;inset:0;z-index:-1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M22 6l4.7 11.3L38 22l-11.3 4.7L22 38l-4.7-11.3L6 22l11.3-4.7z'/%3E%3Cpath d='M22 11l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='44' cy='0' r='5'/%3E%3Ccircle cx='0' cy='44' r='5'/%3E%3Ccircle cx='44' cy='44' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/44px 44px;animation:passdrift 40s linear infinite}
+.pass-top::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.28) 48%,transparent 66%);transform:translateX(-120%);animation:passshine 5.5s ease-in-out infinite}
+@keyframes passdrift{to{background-position:44px 44px}}
+@keyframes passshine{0%,55%{transform:translateX(-120%)}85%,100%{transform:translateX(120%)}}
+.pass-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;white-space:nowrap;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.92}
+.pass-hd b{display:inline-flex;align-items:center;gap:8px}
+.pass-hd b i{width:22px;height:22px;border-radius:6px;background:#F2B33D;display:grid;place-items:center}
+.pass-hd b i svg{width:17px;height:17px}
+.pass-rt{display:grid;grid-template-columns:auto 1fr auto;align-items:end;gap:12px;margin-top:16px}
+.pass-rt small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.pass-rt b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:44px;line-height:1;letter-spacing:.02em}
+.pass-rt span{display:block;font-size:13px;font-weight:600;opacity:.92;white-space:nowrap;max-width:9em;overflow:hidden;text-overflow:ellipsis}
+.pass-rt .r{text-align:right}
+.pass-fly{position:relative;height:30px;margin-bottom:22px;border-bottom:2px dashed rgba(255,255,255,.55)}
+.pass-fly svg{position:absolute;bottom:-11px;left:0;width:22px;height:22px;color:#fff;animation:passfly 4.5s ease-in-out infinite}
+@keyframes passfly{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 22px);opacity:0}}
+.pass-cut{position:relative;height:0;border-top:2px dashed var(--line);margin:0 18px}
+.pass-cut::before,.pass-cut::after{content:"";position:absolute;top:-13px;width:24px;height:24px;border-radius:50%;background:var(--bg)}
+.pass-cut::before{left:-31px}.pass-cut::after{right:-31px}
+.pass-body{padding:18px 22px 20px}
+.pass-price{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.pass-price small{display:block;font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.pass-price b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,4.4vw,64px);line-height:.95;color:var(--accent2)}
+.pass-price p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.pass-stamp{flex:none;width:86px;height:86px;border-radius:50%;border:2px dashed var(--accent2);color:var(--accent2);display:grid;place-items:center;text-align:center;font-size:8px;font-weight:800;letter-spacing:0;text-transform:uppercase;line-height:1.3;transform:rotate(-12deg);padding:6px}
+.pass-price b.ask{font-size:34px;line-height:1.05}
+.pass-chips{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 4px}
+.pass-chips span{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;background:color-mix(in srgb,var(--accent) 10%,transparent);color:var(--ink);font-size:13px;font-weight:700}
+.pass-chips span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent2)}
+.pass ul{list-style:none;padding:0;margin:14px 0 18px;display:grid;gap:9px}
+.pass li{display:flex;gap:10px;font-size:14.5px;line-height:1.4}
+.pass li svg{width:19px;height:19px;color:var(--accent)}
+.pass .btn{width:100%}
+.pass .btn+.btn{margin-top:8px}
+.pass-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pass-bar i{flex:none;width:96px;height:30px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px);opacity:.75;border-radius:2px}
+.pass-bar span{font-size:12px;color:var(--muted);text-align:right;line-height:1.4}
+@media (max-width:980px){.pass{position:static;max-width:520px}}
+@media (prefers-reduced-motion:reduce){.pass-top::before,.pass-top::after,.pass-fly svg{animation:none}.pass-fly svg{left:calc(50% - 11px)}}
 /* tables */
 .tbl{width:100%;border-collapse:collapse}
 .tbl th{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 10px 12px 0;border-bottom:1px solid var(--ink)}
@@ -751,6 +795,7 @@ var I={arrow:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6
  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  tg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'};
 var SCENES=[['samarqand','Samarqand','Mehmondo‘stlik','Oqsoqol mehmonga olma tutadi'],['buxoro','Buxoro','Zardo‘zlik','Kashtadagi oltin ip minora sari ko‘tariladi'],['xiva','Xiva','Ichan Qal’a','Yigit eski eshikni ochadi, ortida esa Ichan Qal’a'],['toshkent','Toshkent','Tandir non','Novvoy tandirdan issiq non uzatadi'],['namangan','Namangan','Chust do‘ppisi','Qiz havodan tushgan do‘ppini ilib oladi'],['musiqa','Milliy musiqa','Doira','Sozanda doira chalib, bayramni boshlaydi']];
+var PASSCODE={"samarqand": "SKD", "buxoro": "BHK", "xiva": "UGC", "toshkent": "TAS", "andijon": "AZN", "namangan": "NMA", "fargona": "FEG", "qoraqalpogiston": "NCU", "qashqadaryo": "KSQ", "surxondaryo": "TMJ", "navoiy": "NVI", "jizzax": "JZX", "sirdaryo": "GUL", "turkiya": "IST", "baa": "DXB", "misr": "CAI", "tailand": "HKT", "malayziya": "KUL", "indoneziya": "DPS", "saudiya": "MED", "fransiya": "CDG", "italiya": "FCO", "qozogiston": "ALA", "qirgiziston": "FRU", "tojikiston": "DYU", "turkmaniston": "ASB"};
 var VFILE={buxoro:'buxoro_v2',xiva:'xiva_v2'};function vf(k){return VFILE[k]||k+'169';}
 function sceneOf(id){for(var i=0;i<SCENES.length;i++)if(SCENES[i][0]===id)return SCENES[i];return null;}
 function sceneVid(s,tilt){return '<figure class="pola'+(tilt?' '+tilt:'')+'"><span class="live"><i></i>Jonli</span><video class="live-scene-media" src="v/'+vf(s[0])+'.mp4" poster="v/'+vf(s[0])+'.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="'+esc(s[3])+'"></video><figcaption><b>'+esc(s[1])+'</b><span>'+esc(s[2])+'</span></figcaption></figure>';}
@@ -809,7 +854,7 @@ function viewTour(id){var t=BY[id];if(!t||id==='tstu')return viewHome();var hs=h
  (hs.length?'<h3 class="h3">Mehmonxonalar</h3>'+hotelTable(hs):'')+
  (gs.length?'<h3 class="h3">Gidlar</h3>'+guideTable(gs):'')+
  '<h3 class="h3">Boshqa yo‘nalishlar</h3><div class="tlist">'+T.filter(function(x){return x.grp===t.grp&&x.id!==id;}).slice(0,5).map(trow).join('')+'</div>'+
- '</div><aside class="buy"><p class="eyebrow" style="margin:0">Narx</p><p class="big">'+(t.price?t.price+'$':'So‘rov bo‘yicha')+'</p><p class="muted" style="margin:0">'+(t.price?'bir kishi uchun, eng past narx':'Narxni operator aniqlashtiradi')+'</p><ul><li>'+I.check+'Oldindan to‘lov shart emas</li><li>'+I.check+'Operator Telegramda javob beradi</li><li>'+I.check+'Mehmonxona, transport va gidni birga tanlash mumkin</li></ul><a class="btn btn-a" href="#bron" data-book="'+t.id+'">Bron qilish '+I.arrow+'</a><a class="btn btn-line" href="https://t.me/djavokhirmirzo">'+I.tg+'Telegramda yozish</a><p class="muted" style="margin:14px 0 0;font-size:13px">@djavokhirmirzo · +998 99 133 05 36</p></aside></div></section>';}
+ '</div><aside class="pass" aria-label="Narx va bron"><div class="pass-in"><div class="pass-top"><div class="pass-hd"><b><i><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 34 12 19Q24 9 36 19L38 34Z" fill="#141414"/></svg></i>TSTU Travel</b><span>Yo‘lchi chiptasi</span></div><div class="pass-rt"><div><small>Qayerdan</small><b>'+(t.id==='toshkent'?'TSU':'TAS')+'</b><span>'+(t.id==='toshkent'?'TSTU':'Toshkent')+'</span></div><div class="pass-fly" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2.5 13.5 21 7c.9-.3 1.6.8.9 1.4l-6.6 5.8.9 6.3c.1.6-.6 1-1.1.6l-3.4-3-2.6 2.3c-.4.4-1.1 0-1-.5l.6-3.6-6-1.6c-.7-.2-.8-1.1-.2-1.3z" fill="currentColor"/></svg></div><div class="r"><small>Qayerga</small><b>'+(PASSCODE[t.id]||t.id.slice(0,3).toUpperCase())+'</b><span>'+esc(t.name.replace(/ \(.*\)/,''))+'</span></div></div></div><div class="pass-cut" aria-hidden="true"></div><div class="pass-body"><div class="pass-price"><div><small>Narx</small><b'+(t.price?'':' class="ask"')+'>'+(t.price?t.price+'$':'So‘rov bo‘yicha')+'</b><p>'+(t.price?'bir kishi uchun, eng past narx':'Narxni operator aniqlashtiradi')+'</p></div><span class="pass-stamp">Oldindan to‘lovsiz</span></div><div class="pass-chips"><span>Mehmonxona</span><span>Transport</span><span>Gid</span></div><ul><li>'+I.check+'Operator Telegramda javob beradi</li><li>'+I.check+'Mehmonxona, transport va gidni birga tanlash mumkin</li></ul><a class="btn btn-a" href="#bron" data-book="'+t.id+'">Bron qilish '+I.arrow+'</a><a class="btn btn-line" href="https://t.me/djavokhirmirzo">'+I.tg+'Telegramda yozish</a><div class="pass-bar"><i aria-hidden="true"></i><span>@djavokhirmirzo<br>+998 99 133 05 36</span></div></div></div></aside></div></section>';}
 function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i;});}
 function viewHotels(){var cities=['all'].concat(uniq(HOTELS.map(function(h){return h[1];})));var list=HOTELS.filter(function(h){return state.hFilter==='all'||h[1]===state.hFilter;}).slice();if(state.hSort==='price')list.sort(function(a,b){return a[3]-b[3];});
  return ph('Mehmonxonalar','Mehmonxonalar','Uzoq va qiziqarli kundan keyin dam oladigan joy. Narxlar bir kecha uchun.')+'<section class="sec" style="padding-top:40px"><div class="w"><div class="toolbar"><div class="chips" role="group" aria-label="Shahar">'+cities.map(function(c){return '<button type="button" data-hcity="'+esc(c)+'" aria-pressed="'+(state.hFilter===c)+'">'+(c==='all'?'Barchasi':esc(c))+'</button>';}).join('')+'</div><label class="sr" for="hsort">Saralash</label><select id="hsort"><option value="rec"'+(state.hSort==='rec'?' selected':'')+'>Tavsiya etilgan</option><option value="price"'+(state.hSort==='price'?' selected':'')+'>Arzonidan</option></select></div>'+hotelTable(list)+'<p style="margin-top:28px"><a class="btn btn-a" href="#bron">Mehmonxona bron qilish '+I.arrow+'</a></p></div></section>';}
@@ -906,6 +951,11 @@ function uzbBlock(){return '<section class="uzb" aria-labelledby="uzbT"><div cla
 var LANGS=[['uz','O‘zbekcha','UZ'],['ru','Русский','RU'],['en','English','EN'],['zh','中文','中文'],['ko','한국어','한국어']];
 /* source (uz) : [ru, en, zh, ko] */
 var I18N={
+"Yo‘lchi chiptasi":["Билет путешественника", "Traveller's pass", "旅行者登机牌", "여행자 탑승권"],
+"Qayerdan":["Откуда", "From", "出发", "출발"],
+"Oldindan to‘lovsiz":["Без предоплаты", "No prepayment", "无需预付", "선결제 없음"],
+"Narx va bron":["Цена и бронь", "Price and booking", "价格与预订", "가격과 예약"],
+"TSTU":["TSTU", "TSTU", "TSTU", "TSTU"],
 "bir kun uchun, eng past narx":["минимальная цена за день", "lowest price per day", "每天最低价", "1일 최저가"],
 "bir kecha uchun, eng past narx":["минимальная цена за ночь", "lowest price per night", "每晚最低价", "1박 최저가"],
 "bir kishi uchun, eng past narx":["минимальная цена за человека", "lowest price per person", "每人最低价", "1인 최저가"],
