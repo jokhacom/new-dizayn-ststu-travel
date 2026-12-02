@@ -85,6 +85,72 @@ h1,h2,h3{margin:0;font-weight:400}
 .nav a[aria-current="page"]{opacity:1;box-shadow:inset 0 -2px 0 currentColor;border-radius:0}
 .hd-r{display:flex;align-items:center;gap:8px}
 .langw{position:relative}
+
+/* ---- modern heritage: page headers ---- */
+.ph{position:relative;overflow:hidden;isolation:isolate}
+.ph::after{content:"";position:absolute;z-index:-1;right:-120px;top:40px;width:min(620px,70vw);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-width='1.4'%3E%3Crect x='45' y='45' width='110' height='110'/%3E%3Crect x='45' y='45' width='110' height='110' transform='rotate(45 100 100)'/%3E%3Ccircle cx='100' cy='100' r='36'/%3E%3Ccircle cx='100' cy='100' r='92'/%3E%3Cpath d='M100 8v184M8 100h184M35 35l130 130M165 35 35 165' stroke-opacity='.35'/%3E%3Cpath d='M100 64l10 26 26 10-26 10-10 26-10-26-26-10 26-10z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.55;animation:phspin 120s linear infinite}
+.ph::before{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent));-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.25' stroke-width='1.2'%3E%3Cpath d='M22 6l4.7 11.3L38 22l-11.3 4.7L22 38l-4.7-11.3L6 22l11.3-4.7z'/%3E%3Cpath d='M22 11l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='44' cy='0' r='5'/%3E%3Ccircle cx='0' cy='44' r='5'/%3E%3Ccircle cx='44' cy='44' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/10px 10px;opacity:.5}
+@keyframes phspin{to{transform:rotate(360deg)}}
+.ph h1 em{font-style:italic;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.ph::after{animation:none}}
+/* ---- cards grid ---- */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:22px}
+.tgrid .cards{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.hc-card{position:relative;display:flex;flex-direction:column;border-radius:22px;background:var(--surface);border:1px solid var(--line);overflow:hidden;transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.hc-card:hover{transform:translateY(-6px);box-shadow:0 26px 50px -24px rgba(40,30,10,.45);border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.hc-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.hc-body h3{margin:0;font-family:var(--serif);font-size:26px;line-height:1.05;font-weight:400}
+.hc-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;border-top:1px dashed var(--line)}
+.hc-price{font-weight:800;font-size:18px}.hc-price small{font-weight:500;color:var(--muted);font-size:12px}
+.hc-go{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;text-decoration:none;transition:gap .3s,background .3s}
+.hc-go svg{width:16px;height:16px}.hc-card:hover .hc-go{gap:10px;background:var(--accent)}
+/* guide arch */
+.g-arch{--a1:#1F3F8F;--a2:#2E78B8;position:relative;height:190px;margin:14px 14px 0;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V42C0 22 26 9 50 0 74 9 100 22 100 42v58z'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cpath d='M0 100V42C0 22 26 9 50 0 74 9 100 22 100 42v58z'/%3E%3C/svg%3E") center/100% 100% no-repeat;background:linear-gradient(160deg,var(--a1),var(--a2));display:grid;place-items:center;overflow:hidden}
+.g-arch::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.25' stroke-width='1.2'%3E%3Cpath d='M22 6l4.7 11.3L38 22l-11.3 4.7L22 38l-4.7-11.3L6 22l11.3-4.7z'/%3E%3Cpath d='M22 11l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='44' cy='0' r='5'/%3E%3Ccircle cx='0' cy='44' r='5'/%3E%3Ccircle cx='44' cy='44' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/44px 44px;opacity:.9;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.g-arch::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 120%,rgba(255,220,150,.55),transparent 60%);opacity:.6;transition:opacity .5s}
+.hc-card:hover .g-arch::before{transform:scale(1.15) rotate(8deg)}.hc-card:hover .g-arch::after{opacity:1}
+.g-p1{--a1:#1F3F8F;--a2:#2E78B8}.g-p2{--a1:#0E6E72;--a2:#23A39C}.g-p3{--a1:#8E3A22;--a2:#D0773A}.g-p4{--a1:#7A5410;--a2:#D2A139}
+.g-ini{position:relative;z-index:1;font-family:var(--serif);font-size:74px;line-height:1;color:#fff;letter-spacing:-.02em;text-shadow:0 6px 24px rgba(0,0,0,.25);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hc-card:hover .g-ini{transform:translateY(-6px) scale(1.06)}
+.g-city{position:absolute;z-index:1;left:50%;bottom:12px;transform:translateX(-50%);display:inline-flex;align-items:center;gap:5px;white-space:nowrap;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.28);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#fff;font-size:12px;font-weight:700}
+.g-city svg{width:13px;height:13px}
+.g-spec{margin:0;color:var(--muted);font-size:14px;line-height:1.4}
+.g-meta{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g-meta div{padding:9px 11px;border-radius:14px;background:color-mix(in srgb,var(--ink) 5%,transparent)}
+.g-meta b{display:block;font-family:var(--serif);font-size:28px;line-height:1;font-weight:400}
+.g-meta small{display:block;margin-top:4px;font-size:11px;color:var(--muted);font-weight:600}
+.g-rate i{font-style:normal;color:#D9A43A;letter-spacing:1px;font-size:12px}
+.g-langs{display:flex;flex-wrap:wrap;gap:5px}
+.g-langs span{display:inline-flex;align-items:center;gap:5px;padding:4px 8px 4px 5px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:800;letter-spacing:.04em}
+.lf{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:none}
+.lf-UZ{background:linear-gradient(#0099B5 0 33%,#fff 33% 66%,#1EB53A 66%)}.lf-RU{background:linear-gradient(#fff 0 33%,#0039A6 33% 66%,#D52B1E 66%)}
+.lf-EN{background:linear-gradient(transparent 42%,#C8102E 42% 58%,transparent 58%),linear-gradient(90deg,transparent 42%,#C8102E 42% 58%,transparent 58%),#012169}
+.lf-ZH{background:radial-gradient(circle at 32% 34%,#FFDE00 0 16%,transparent 18%),#DE2910}.lf-AR{background:#006C35}
+.lf-JA{background:radial-gradient(circle,#BC002D 0 30%,#fff 32%)}.lf-DE{background:linear-gradient(#000 0 33%,#DD0000 33% 66%,#FFCE00 66%)}
+.lf-FR{background:linear-gradient(90deg,#0055A4 0 33%,#fff 33% 66%,#EF4135 66%)}.lf-IT{background:linear-gradient(90deg,#009246 0 33%,#fff 33% 66%,#CE2B37 66%)}
+.lf-ES{background:linear-gradient(#AA151B 0 25%,#F1BF00 25% 75%,#AA151B 75%)}.lf-FA{background:linear-gradient(#239F40 0 33%,#fff 33% 66%,#DA0000 66%)}
+.lf-TR{background:radial-gradient(circle at 42% 50%,#fff 0 22%,transparent 24%),#E30A17}.lf-KO{background:radial-gradient(circle,#CD2E3A 0 14%,#0047A0 15% 26%,#fff 28%)}
+.lf-TG{background:radial-gradient(circle,#F8C300 0 10%,transparent 12%),linear-gradient(#CC0000 0 30%,#fff 30% 70%,#006600 70%)}
+/* hotel */
+.h-img{position:relative;height:170px;overflow:hidden}
+.h-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.hc-card:hover .h-img img{transform:scale(1.08)}
+.h-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(0,0,0,.55))}
+.h-img::before{content:"";position:absolute;z-index:1;left:0;right:0;bottom:-1px;height:18px;background:var(--surface);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cpath d='M0 18V12C6 12 12 3 18 0c6 3 12 12 18 12v6z'/%3E%3C/svg%3E") 0 100%/36px 18px repeat-x;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='18' viewBox='0 0 36 18'%3E%3Cpath d='M0 18V12C6 12 12 3 18 0c6 3 12 12 18 12v6z'/%3E%3C/svg%3E") 0 100%/36px 18px repeat-x}
+.h-rate{position:absolute;z-index:2;top:12px;right:12px;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:#111;font-weight:800;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+.h-rate::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:1.5px dashed rgba(255,255,255,.8);animation:phspin 30s linear infinite}
+.h-city{position:absolute;z-index:2;left:14px;bottom:22px;color:#fff;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.h-stars{color:#D9A43A;letter-spacing:2px;font-size:13px}
+/* transport */
+.c-top{position:relative;height:150px;display:grid;place-items:center;background:linear-gradient(160deg,var(--a1,#0E6E72),var(--a2,#23A39C));overflow:hidden}
+.c-top::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.25' stroke-width='1.2'%3E%3Cpath d='M22 6l4.7 11.3L38 22l-11.3 4.7L22 38l-4.7-11.3L6 22l11.3-4.7z'/%3E%3Cpath d='M22 11l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='44' cy='0' r='5'/%3E%3Ccircle cx='0' cy='44' r='5'/%3E%3Ccircle cx='44' cy='44' r='5'/%3E%3C/g%3E%3C/svg%3E") 0 0/44px 44px;animation:passdrift 40s linear infinite}
+.c-top svg{position:relative;width:150px;height:auto;color:#fff;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25));transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.hc-card:hover .c-top svg{transform:translateX(14px)}
+.c-road{position:absolute;left:0;right:0;bottom:22px;height:2px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.7) 0 16px,transparent 16px 30px);animation:road 1.2s linear infinite;animation-play-state:paused}
+.hc-card:hover .c-road{animation-play-state:running}
+@keyframes road{to{background-position:-30px 0}}
+.c-cap{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:14px}.c-cap svg{width:18px;height:18px;color:var(--accent)}
+@media (prefers-reduced-motion:reduce){.h-rate::after,.c-top::before{animation:none}}
 .pf{display:inline-flex;align-items:baseline;gap:.3em;white-space:nowrap}
 .pf i{font-style:normal;font-weight:inherit}
 html:is([lang=ru],[lang=en]) .pf .pfb,html:not([lang=ru]):not([lang=en]) .pf .pfa{display:none}
@@ -990,8 +1056,27 @@ function ph(crumb,title,text,cur){return '<section class="ph"><div class="w"><p 
 function viewTours(){var g=state.tgrp||'all',list=T.filter(function(t){return t.id!=='tstu'&&(g==='all'||t.grp===g);});
  return ph('Turlar','Turlar','O‘zbekistonning 13 hududi va dunyoning 13 davlati. Narxlar bir kishi uchun.',1)+'<section class="sec" style="padding-top:40px"><div class="w"><div class="tabs" role="group" aria-label="Yo‘nalish turi" style="margin-bottom:24px"><button type="button" data-tgrp="all" aria-pressed="'+(g==='all')+'">Barchasi</button><button type="button" data-tgrp="uz" aria-pressed="'+(g==='uz')+'">O‘zbekiston</button><button type="button" data-tgrp="int" aria-pressed="'+(g==='int')+'">Xalqaro</button></div><div class="tlist">'+list.map(trow).join('')+'</div></div></section>';}
 function stars(n){return '<span class="stars" aria-label="'+n+' yulduz">'+'★★★★★'.slice(0,n)+'</span>';}
-function hotelTable(list){return '<table class="tbl"><thead><tr><th>Mehmonxona</th><th class="hide-s">Shahar</th><th class="hide-s">Toifa</th><th class="hide-s">Reyting</th><th class="num">Narx</th></tr></thead><tbody>'+list.map(function(h){return '<tr><td><b>'+esc(h[0])+'</b><small>'+esc(h[1])+'</small></td><td class="hide-s">'+esc(h[1])+'</td><td class="hide-s">'+stars(h[2])+'</td><td class="hide-s">'+h[4]+'</td><td class="num">'+money(h[3])+' <small>/ tun</small></td></tr>';}).join('')+'</tbody></table>';}
-function guideTable(list){return '<table class="tbl"><thead><tr><th>Gid</th><th class="hide-s">Mutaxassislik</th><th class="hide-s">Tillar</th><th class="num">Narx</th></tr></thead><tbody>'+list.map(function(g){return '<tr><td><b>'+esc(g[0])+'</b><small>'+esc(g[1])+(g[2]?' · '+g[2]+' yil tajriba':'')+' · ★ '+g[3]+'</small></td><td class="hide-s">'+esc(g[5])+'</td><td class="hide-s">'+esc(g[6])+'</td><td class="num">'+(g[4]?money(g[4])+' <small>/ kun</small>':'<small>So‘rov bo‘yicha</small>')+'</td></tr>';}).join('')+'</tbody></table>';}
+function initials(n){return n.split(/\s+/).map(function(w){return w.charAt(0);}).join('').slice(0,2).toUpperCase();}
+var PIN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>';
+var CITY_ID={'Samarqand':'samarqand','Toshkent':'toshkent','Buxoro':'buxoro','Xiva':'xiva','Farg‘ona':'fargona','Shahrisabz':'qashqadaryo','Qarshi':'qashqadaryo','Navoiy':'navoiy','Termiz':'surxondaryo','Boysun':'surxondaryo','Butun O‘zbekiston':'samarqand'};
+function guideTable(list){return '<div class="cards">'+list.map(function(g,i){var r=g[3],full=Math.round(r);
+ return '<article class="hc-card"><div class="g-arch g-p'+(i%4+1)+'"><b class="g-ini" aria-hidden="true">'+esc(initials(g[0]))+'</b><span class="g-city">'+PIN+esc(g[1])+'</span></div>'+
+ '<div class="hc-body"><h3>'+esc(g[0])+'</h3><p class="g-spec">'+esc(g[5])+'</p>'+
+ '<div class="g-meta"><div><b>'+(g[2]||'—')+'</b><small>Tajriba (yil)</small></div><div class="g-rate"><b>'+r.toFixed(1)+'</b><small><i aria-hidden="true">'+'★★★★★'.slice(0,full)+'</i> Reyting</small></div></div>'+
+ '<div class="g-langs" data-noi18n>'+g[6].split(' ').map(function(l){return '<span><i class="lf lf-'+l+'" aria-hidden="true"></i>'+l+'</span>';}).join('')+'</div>'+
+ '<div class="hc-foot"><span class="hc-price">'+(g[4]?money(g[4])+' <small>/ kun</small>':'<small>So‘rov bo‘yicha</small>')+'</span><a class="hc-go" href="#bron">Tanlash '+I.arrow+'</a></div></div></article>';}).join('')+'</div>';}
+function hotelTable(list){return '<div class="cards">'+list.map(function(h){var cid=CITY_ID[h[1]]||'samarqand',k=({'Termiz':'tog_1','Boysun':'tog_1','Navoiy':'tog_2'})[h[1]]||photos(cid)[0];
+ return '<article class="hc-card"><div class="h-img"><img src="'+small(k)+'" alt="'+esc(h[1])+'" loading="lazy"><span class="h-rate">'+h[4]+'</span><span class="h-city">'+esc(h[1])+'</span></div>'+
+ '<div class="hc-body"><span class="h-stars" aria-label="'+h[2]+' yulduz">'+'★★★★★'.slice(0,h[2])+'</span><h3>'+esc(h[0])+'</h3>'+
+ '<div class="hc-foot"><span class="hc-price">'+money(h[3])+' <small>/ tun</small></span><a class="hc-go" href="#bron">Bron '+I.arrow+'</a></div></div></article>';}).join('')+'</div>';}
+var CAR_SVG={car:'<svg viewBox="0 0 160 70" aria-hidden="true"><path d="M14 50V38l14-4 18-16h52l22 16 24 4c4 1 6 4 6 8v4z" fill="currentColor" opacity=".95"/><path d="M50 22h20v12H38zM76 22h20l16 12H76z" fill="#000" opacity=".25"/><circle cx="40" cy="52" r="10" fill="#111"/><circle cx="40" cy="52" r="4" fill="#ddd"/><circle cx="122" cy="52" r="10" fill="#111"/><circle cx="122" cy="52" r="4" fill="#ddd"/></svg>',
+ van:'<svg viewBox="0 0 160 70" aria-hidden="true"><path d="M10 52V22c0-4 3-8 8-8h88l28 18 16 4c3 1 4 3 4 6v10z" fill="currentColor" opacity=".95"/><path d="M22 20h18v12H22zM46 20h18v12H46zM70 20h18v12H70zM94 20h12l18 12H94z" fill="#000" opacity=".25"/><circle cx="38" cy="54" r="10" fill="#111"/><circle cx="38" cy="54" r="4" fill="#ddd"/><circle cx="124" cy="54" r="10" fill="#111"/><circle cx="124" cy="54" r="4" fill="#ddd"/></svg>',
+ bus:'<svg viewBox="0 0 160 70" aria-hidden="true"><rect x="6" y="10" width="148" height="42" rx="8" fill="currentColor" opacity=".95"/><path d="M14 16h20v14H14zM40 16h20v14H40zM66 16h20v14H66zM92 16h20v14H92zM118 16h28v14h-28z" fill="#000" opacity=".25"/><circle cx="36" cy="54" r="10" fill="#111"/><circle cx="36" cy="54" r="4" fill="#ddd"/><circle cx="126" cy="54" r="10" fill="#111"/><circle cx="126" cy="54" r="4" fill="#ddd"/></svg>'};
+var PPL='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.6M18 14c2 .7 3 2.6 3 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function carCards(){var pal=[['#1F3F8F','#2E78B8'],['#0E6E72','#23A39C'],['#8E3A22','#D0773A'],['#7A5410','#D2A139'],['#4B2A6B','#8E5BB5']];
+ return '<div class="cards">'+CARS.map(function(c,i){var kind=c[2]>=150?'bus':(c[2]>=80?'van':'car');
+ return '<article class="hc-card"><div class="c-top" style="--a1:'+pal[i%5][0]+';--a2:'+pal[i%5][1]+'">'+CAR_SVG[kind]+'<span class="c-road"></span></div>'+
+ '<div class="hc-body"><h3>'+esc(c[0])+'</h3><span class="c-cap">'+PPL+esc(c[1])+'</span><div class="hc-foot"><span class="hc-price">'+money(c[2])+' <small>/ kun</small></span><a class="hc-go" href="#bron">Buyurtma '+I.arrow+'</a></div></div></article>';}).join('')+'</div>';}
 function viewTour(id){var t=BY[id];if(!t||id==='tstu')return viewHome();var hs=hotelsFor(t),gs=guidesFor(t),ps=photos(id),sc=sceneOf(id),gal=ps.slice(1,6);
  return xHero(t,false,{tour:true})+'<section class="sec" style="padding-top:56px"><div class="w tgrid"><div>'+
  '<p class="eyebrow"><b>'+esc(t.motif)+'</b></p><h2 class="h2 tagline">'+esc(t.tag)+'.</h2>'+
@@ -1005,7 +1090,7 @@ function viewTour(id){var t=BY[id];if(!t||id==='tstu')return viewHome();var hs=h
 function uniq(a){return a.filter(function(v,i){return a.indexOf(v)===i;});}
 function viewHotels(){var cities=['all'].concat(uniq(HOTELS.map(function(h){return h[1];})));var list=HOTELS.filter(function(h){return state.hFilter==='all'||h[1]===state.hFilter;}).slice();if(state.hSort==='price')list.sort(function(a,b){return a[3]-b[3];});
  return ph('Mehmonxonalar','Mehmonxonalar','Uzoq va qiziqarli kundan keyin dam oladigan joy. Narxlar bir kecha uchun.',1)+'<section class="sec" style="padding-top:40px"><div class="w"><div class="toolbar"><div class="chips" role="group" aria-label="Shahar">'+cities.map(function(c){return '<button type="button" data-hcity="'+esc(c)+'" aria-pressed="'+(state.hFilter===c)+'">'+(c==='all'?'Barchasi':esc(c))+'</button>';}).join('')+'</div><label class="sr" for="hsort">Saralash</label><select id="hsort"><option value="rec"'+(state.hSort==='rec'?' selected':'')+'>Tavsiya etilgan</option><option value="price"'+(state.hSort==='price'?' selected':'')+'>Arzonidan</option></select></div>'+hotelTable(list)+'<p style="margin-top:28px"><a class="btn btn-a" href="#bron">Mehmonxona bron qilish '+I.arrow+'</a></p></div></section>';}
-function viewTransport(){return ph('Transport','Transport','Rulda tajribali haydovchi, siz esa manzaradan zavqlanasiz. Kunlik narx, mashinani guruhingizga qarab tanlang.',1)+'<section class="sec" style="padding-top:40px"><div class="w"><table class="tbl"><thead><tr><th>Mashina</th><th>Sig‘im</th><th class="num">Narx</th></tr></thead><tbody>'+CARS.map(function(c){return '<tr><td><b>'+esc(c[0])+'</b></td><td>'+esc(c[1])+'</td><td class="num">'+money(c[2])+' <small>/ kun</small></td></tr>';}).join('')+'</tbody></table><p class="muted" style="margin-top:16px">Narxga nima kirishini (yoqilg‘i, kilometr) operator aniqlashtiradi.</p><p style="margin-top:20px"><a class="btn btn-a" href="#bron">Transport buyurtma qilish '+I.arrow+'</a></p></div></section>';}
+function viewTransport(){return ph('Transport','Transport','Rulda tajribali haydovchi, siz esa manzaradan zavqlanasiz. Kunlik narx, mashinani guruhingizga qarab tanlang.',1)+'<section class="sec" style="padding-top:40px"><div class="w">'+carCards()+'<p class="muted" style="margin-top:16px">Narxga nima kirishini (yoqilg‘i, kilometr) operator aniqlashtiradi.</p><p style="margin-top:20px"><a class="btn btn-a" href="#bron">Transport buyurtma qilish '+I.arrow+'</a></p></div></section>';}
 function viewGuides(){var cities=['all'].concat(uniq(GUIDES.map(function(g){return g[1];})));var list=GUIDES.filter(function(g){return state.gFilter==='all'||g[1]===state.gFilter;});
  return ph('Gidlar','Gidlar','Har bir gumbaz ortidagi hikoyani biladigan gidlar. 10 dan ortiq tilda.',1)+'<section class="sec" style="padding-top:40px"><div class="w"><div class="chips" role="group" aria-label="Shahar">'+cities.map(function(c){return '<button type="button" data-gcity="'+esc(c)+'" aria-pressed="'+(state.gFilter===c)+'">'+(c==='all'?'Barchasi':esc(c))+'</button>';}).join('')+'</div>'+guideTable(list)+'<p style="margin-top:28px"><a class="btn btn-a" href="#bron">Gid buyurtma qilish '+I.arrow+'</a></p></div></section>';}
 function viewTraditions(){function blk(t){var c=photos(t.id)[photos(t.id).length>2?2:0];return '<a class="tcard" href="#tur-'+t.id+'"><img src="'+small(c)+'" alt="'+esc(capFor(c,t.id))+'" loading="lazy"><small>'+esc(t.motif)+'</small><b>'+esc(t.name)+'</b><p>'+esc(t.facts[1][1])+'</p>'+(isIllus(c,t.id)?'<p class="muted" style="font-size:12px">Rasm: illyustratsiya</p>':'')+'</a>';}
@@ -1121,6 +1206,11 @@ function uzbBlock(){return '<section class="uzb" aria-labelledby="uzbT"><div cla
 var LANGS=[['uz','O‘zbekcha','UZ'],['ru','Русский','RU'],['en','English','EN'],['zh','中文','中文'],['ko','한국어','한국어']];
 /* source (uz) : [ru, en, zh, ko] */
 var I18N={
+"Tajriba (yil)":["Опыт (лет)", "Experience (yrs)", "经验（年）", "경력(년)"],
+"Reyting":["Рейтинг", "Rating", "评分", "평점"],
+"Tanlash":["Выбрать", "Choose", "选择", "선택"],
+"Bron":["Бронь", "Book", "预订", "예약"],
+"Buyurtma":["Заказать", "Order", "预订", "주문"],
 "Andijon, Bobur bog‘i va otliq haykal":["Андижан, парк Бабура и конная статуя", "Andijan, Babur park and equestrian statue", "安集延，巴布尔公园与骑马雕像", "안디잔, 바부르 공원과 기마상"],
 "Andijon, kechki chiroqlardagi masjid":["Андижан, мечеть в вечерней подсветке", "Andijan, mosque lit up in the evening", "安集延，夜灯下的清真寺", "안디잔, 저녁 조명 속 모스크"],
 "Andijon, Bobur yodgorlik majmuasi":["Андижан, мемориальный комплекс Бабура", "Andijan, Babur memorial complex", "安集延，巴布尔纪念建筑群", "안디잔, 바부르 기념 단지"],
