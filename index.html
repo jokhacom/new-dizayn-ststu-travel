@@ -112,6 +112,16 @@ html:is([lang=ru],[lang=en]) .pfs-b,html:not([lang=ru]):not([lang=en]) .pfs-a{di
 .pass .cur-chips{display:flex;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
 .pass .cur-chips::-webkit-scrollbar{display:none}
 .pass .cur-chips button{flex:none;min-height:36px;padding:6px 10px;font-size:12px}
+.cur-row{position:relative;min-width:0;padding-top:6px}
+.pass .curx{grid-template-columns:minmax(0,1fr)}
+.cur-more{display:none}
+.pass .cur-chips{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 64px),transparent);padding-right:44px}
+.pass .cur-more{display:grid;place-items:center;position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);animation:curnudge 2.4s ease-in-out infinite}
+.pass .cur-more svg{width:16px;height:16px}
+.pass .cur-more b{position:absolute;top:-7px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#fff;font:800 10px/18px var(--sans);text-align:center;padding:0 4px}
+.pass .curx.end .cur-chips{-webkit-mask-image:none;mask-image:none;padding-right:0}
+.pass .curx.end .cur-more{display:none}
+@keyframes curnudge{0%,70%,100%{transform:translateY(-50%)}80%{transform:translate(4px,-50%)}90%{transform:translate(0,-50%)}}
 .pass-price b [data-l="l"]{font-size:.6em}.pass-price b [data-l="m"]{font-size:.78em}
 @media (max-width:640px){.cur-btn span{display:none}.cur-btn{padding:0;justify-content:center;width:40px}.curm{right:-90px;min-width:260px}.dest-btn{min-width:0;flex:0 1 auto}.dest-btn b{max-width:76px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
 @media (max-width:400px){.dest-btn span{display:none}.dest-btn{padding:0 6px}}
@@ -883,17 +893,22 @@ var CUR_UI={
  approx:['Taxminiy kurs ko‘rsatilgan','Показан примерный курс','Approximate rate shown','显示的是参考汇率','대략적인 환율입니다'],
  base:['Asosiy narxlar AQSh dollarida','Базовые цены в долларах США','Base prices are in US dollars','基础价格以美元计','기본 가격은 미국 달러 기준'],
  lbl:['Valyuta','Валюта','Currency','货币','통화'],
+ more:['Boshqa valyutalar','Другие валюты','More currencies','更多货币','다른 통화'],
  loc:['uz-UZ','ru-RU','en-GB','zh-CN','ko-KR']};
 function curNote(){var L=curLi();if(FX.approx)return '<p class="cur-note warn" data-noi18n>'+CUR_UI.approx[L]+'. '+CUR_UI.base[L]+'.</p>';
  var d=FX.date?new Date(FX.date):new Date(),ds;try{ds=d.toLocaleString(CUR_UI.loc[L],{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'});}catch(e){ds=d.toISOString().slice(0,16).replace('T',' ');}
  return '<p class="cur-note" data-noi18n>'+CUR_UI.cap[L]+ds+'</p>';}
-function curPanel(){var L=curLi();return '<div class="curx" data-noi18n><div class="cur-chips" role="group" aria-label="'+CUR_UI.lbl[L]+'">'+CURS.map(function(d){return '<button type="button" data-cur="'+d.c+'" aria-pressed="'+(d.c===CURC)+'" title="'+esc(d.n[L])+'" aria-label="'+esc(d.n[L])+'"><i class="flg f-'+d.c+'" aria-hidden="true"></i>'+d.c+'</button>';}).join('')+'</div>'+curNote()+'</div>';}
+function curPanel(){var L=curLi();return '<div class="curx" data-noi18n><div class="cur-row"><div class="cur-chips" role="group" aria-label="'+CUR_UI.lbl[L]+'">'+CURS.map(function(d){return '<button type="button" data-cur="'+d.c+'" aria-pressed="'+(d.c===CURC)+'" title="'+esc(d.n[L])+'" aria-label="'+esc(d.n[L])+'"><i class="flg f-'+d.c+'" aria-hidden="true"></i>'+d.c+'</button>';}).join('')+'</div><button type="button" class="cur-more" aria-label="'+CUR_UI.more[L]+'"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><b>+3</b></button></div>'+curNote()+'</div>';}
+function curEdge(){[].forEach.call(document.querySelectorAll('.pass .curx'),function(x){var c=x.querySelector('.cur-chips');if(!c)return;var end=c.scrollLeft+c.clientWidth>=c.scrollWidth-6;x.classList.toggle('end',end);
+ var hid=0;[].forEach.call(c.children,function(b){if(b.offsetLeft+b.offsetWidth>c.scrollLeft+c.clientWidth-40)hid++;});var bb=x.querySelector('.cur-more b');if(bb)bb.textContent='+'+hid;});}
+document.addEventListener('scroll',function(e){if(e.target&&e.target.classList&&e.target.classList.contains('cur-chips'))curEdge();},true);
+window.addEventListener('resize',curEdge);
 function curRefresh(){
  [].forEach.call(document.querySelectorAll('[data-base]'),function(e){var t=curTxt(e.getAttribute('data-base'));if(e.textContent!==t)e.textContent=t;if(e.hasAttribute('data-l'))e.setAttribute('data-l',t.length>11?'l':t.length>8?'m':'');});
  [].forEach.call(document.querySelectorAll('select option'),function(o){var m=o.textContent.match(/^(.*) · [^·]*\d[^·]*$/);var t=BY[o.value];if(m&&t&&t.price)o.textContent=m[1]+' · '+curTxt(t.price);});
  [].forEach.call(document.querySelectorAll('.curx'),function(x){x.outerHTML=curPanel();});
  var b=document.getElementById('curBtn');if(b){b.querySelector('.flg').className='flg f-'+CURC;b.querySelector('span').textContent=CURC;b.setAttribute('aria-label',CUR_UI.lbl[curLi()]+': '+curDef().n[curLi()]);}
- var m=document.getElementById('curMenu');if(m&&!m.hidden)m.innerHTML=curPanel();}
+ var m=document.getElementById('curMenu');if(m&&!m.hidden)m.innerHTML=curPanel();curEdge();}
 function setCur(c){CURC=c;try{localStorage.setItem('tstu.cur',c);}catch(e){}curRefresh();}
 function fxLoad(){var cache=null;try{cache=JSON.parse(localStorage.getItem('tstu.fx')||'null');}catch(e){}
  if(cache&&cache.rates&&Date.now()-cache.t<FX_TTL){FX={rates:cache.rates,date:cache.date,approx:false};curRefresh();return;}
@@ -903,7 +918,7 @@ function fxLoad(){var cache=null;try{cache=JSON.parse(localStorage.getItem('tstu
   var date=d.time_last_update_unix?d.time_last_update_unix*1000:Date.now();FX={rates:keep,date:date,approx:false};
   try{localStorage.setItem('tstu.fx',JSON.stringify({t:Date.now(),rates:keep,date:date}));}catch(e){}curRefresh();
  }).catch(function(){if(cache&&cache.rates){FX={rates:cache.rates,date:cache.date,approx:false};}else{FX={rates:FX_FALLBACK,date:null,approx:true};}curRefresh();});}
-document.addEventListener('click',function(e){var c=e.target.closest('[data-cur]');if(c){setCur(c.getAttribute('data-cur'));return;}
+document.addEventListener('click',function(e){var mo=e.target.closest('.cur-more');if(mo){var cc=mo.parentNode.querySelector('.cur-chips');cc.scrollBy({left:cc.clientWidth*0.8,behavior:'smooth'});return;}var c=e.target.closest('[data-cur]');if(c){setCur(c.getAttribute('data-cur'));return;}
  var b=e.target.closest('#curBtn'),m=document.getElementById('curMenu');
  if(b&&m){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',String(o));if(o)m.innerHTML=curPanel();return;}
  if(m&&!m.hidden&&!e.target.closest('#curMenu')){m.hidden=true;document.getElementById('curBtn').setAttribute('aria-expanded','false');}});
@@ -1027,7 +1042,7 @@ function render(keepScroll){var r=route(),app=document.getElementById('app'),htm
  if(r.indexOf('tur-')===0)html=viewTour(r.slice(4));else if(ROUTES[r])html=ROUTES[r]();else html=viewHome();
  panoDestroy();app.innerHTML=html;
  var key=r.indexOf('tur-')===0?'turlar':r;document.getElementById('nav').innerHTML=NAV.map(function(n){return '<a href="#'+n[0]+'"'+(key===n[0]?' aria-current="page"':'')+'>'+n[1]+'</a>';}).join('');
- onScroll();panoInit();}
+ onScroll();panoInit();if(window.curEdge)requestAnimationFrame(curEdge);}
 var lastRoute=null;
 function onRoute(){var r=route();menu(false);
  if(r.indexOf('tur-')===0&&BY[r.slice(4)]&&r.slice(4)!==state.theme){state.theme=r.slice(4);store.set('tstu.theme',state.theme);setVars();}
