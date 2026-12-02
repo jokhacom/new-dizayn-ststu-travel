@@ -750,7 +750,7 @@ var I={arrow:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6
  check:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
  tg:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 4 3 11l6 2 2 6 3-4 5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>'};
 var SCENES=[['samarqand','Samarqand','Mehmondo‘stlik','Oqsoqol mehmonga olma tutadi'],['buxoro','Buxoro','Zardo‘zlik','Qiz oltin ip bilan kashta tikadi'],['xiva','Xiva','Ichan Qal’a','Bola milliy libosda darvozani ochadi'],['toshkent','Toshkent','Tandir non','Novvoy tandirdan issiq non uzatadi'],['namangan','Namangan','Chust do‘ppisi','Qiz havodan tushgan do‘ppini ilib oladi'],['musiqa','Milliy musiqa','Doira','Sozanda doira chalib, bayramni boshlaydi']];
-var VFILE={buxoro:'buxoro_full',xiva:'xiva_full'};function vf(k){return VFILE[k]||k+'169';}
+var VFILE={buxoro:'buxoro_v2',xiva:'xiva_v2'};function vf(k){return VFILE[k]||k+'169';}
 function sceneOf(id){for(var i=0;i<SCENES.length;i++)if(SCENES[i][0]===id)return SCENES[i];return null;}
 function sceneVid(s,tilt){return '<figure class="pola'+(tilt?' '+tilt:'')+'"><span class="live"><i></i>Jonli</span><video class="live-scene-media" src="v/'+vf(s[0])+'.mp4" poster="v/'+vf(s[0])+'.jpg" width="960" height="540" autoplay muted loop playsinline preload="metadata" aria-label="'+esc(s[3])+'"></video><figcaption><b>'+esc(s[1])+'</b><span>'+esc(s[2])+'</span></figcaption></figure>';}
 

@@ -2,11 +2,20 @@
   "cleanUrls": true,
   "headers": [
     {
-      "source": "/(p|s|v|pano)/(.*)",
+      "source": "/(p|s|pano)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
+      "source": "/v/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
         }
       ]
     }
