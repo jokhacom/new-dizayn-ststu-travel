@@ -86,6 +86,60 @@ h1,h2,h3{margin:0;font-weight:400}
 .hd-r{display:flex;align-items:center;gap:8px}
 .langw{position:relative}
 
+/* ---- booking modal ---- */
+.bk{position:fixed;inset:0;z-index:300;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(6,8,14,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.bk.open{display:flex;animation:bkfade .3s ease both}
+@keyframes bkfade{from{opacity:0}to{opacity:1}}
+.bk-box{--gold:#D4A23C;position:relative;width:min(720px,100%);max-height:calc(100dvh - 36px);overflow:auto;border-radius:26px;color:#F3EEE3;background:linear-gradient(160deg,rgba(28,34,56,.92),rgba(12,14,24,.94));border:1px solid rgba(212,162,60,.35);box-shadow:0 40px 100px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.08);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);animation:bkin .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes bkin{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.bk-hd{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 24px 14px;background:linear-gradient(180deg,rgba(18,22,38,.98),rgba(18,22,38,.85));border-bottom:1px solid rgba(212,162,60,.2)}
+.bk-hd h2{margin:0;font-family:var(--serif);font-weight:400;font-size:30px;line-height:1}
+.bk-hd h2 i{color:var(--gold);font-style:italic}
+.bk-x{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.bk-x:hover{background:rgba(212,162,60,.25)}
+.bk-f{padding:18px 24px 24px;display:grid;grid-template-columns:1fr 1fr;gap:14px 16px}
+.bk-f .full{grid-column:1/-1}
+.bk-l{display:block;margin:0 0 6px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#C9B98F}
+.bk-l b{color:var(--gold)}
+.bk-in{width:100%;box-sizing:border-box;height:46px;padding:0 14px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#fff;font:500 15px var(--sans);outline:none;transition:border-color .2s,box-shadow .2s;color-scheme:dark}
+textarea.bk-in{height:88px;padding:12px 14px;resize:vertical}
+.bk-in:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(212,162,60,.25)}
+.bk-err .bk-in,.bk-err .bk-pk{border-color:#FF5A4E!important;box-shadow:0 0 0 3px rgba(255,90,78,.2)}
+.bk-err .bk-l{color:#FF8A80}
+.bk-pk{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;max-height:184px;overflow:auto;padding:4px;border-radius:16px;border:1px solid transparent}
+.bk-pk button{position:relative;display:flex;flex-direction:column;gap:6px;padding:6px 6px 8px;border-radius:14px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#fff;text-align:left;cursor:pointer;font:600 12px/1.2 var(--sans);transition:border-color .2s,transform .2s,background .2s}
+.bk-pk button img{width:100%;height:58px;object-fit:cover;border-radius:9px}
+.bk-pk button:hover{transform:translateY(-2px);border-color:rgba(212,162,60,.6)}
+.bk-pk button[aria-pressed="true"]{border-color:var(--gold);background:rgba(212,162,60,.18);box-shadow:0 0 0 2px rgba(212,162,60,.35)}
+.bk-pk button[aria-pressed="true"]::after{content:"✓";position:absolute;top:10px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1a1306;display:grid;place-items:center;font-size:13px;font-weight:800}
+.bk-st{display:flex;align-items:center;height:46px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);overflow:hidden}
+.bk-st button{width:52px;height:100%;border:0;background:none;color:var(--gold);font-size:22px;cursor:pointer}
+.bk-st button:hover{background:rgba(212,162,60,.15)}
+.bk-st output{flex:1;text-align:center;font-weight:800;font-size:17px}
+.bk-hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0}
+.bk-send{grid-column:1/-1;height:54px;border:0;border-radius:999px;background:linear-gradient(135deg,#F0CB7A,#D4A23C);color:#1a1306;font:800 16px var(--sans);cursor:pointer;box-shadow:0 14px 30px -14px rgba(212,162,60,.9);transition:transform .2s,filter .2s}
+.bk-send:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.bk-send[disabled]{opacity:.65;cursor:wait;transform:none}
+.bk-msg{grid-column:1/-1;margin:0;font-size:13px;color:#C9C2B2}
+.bk-fail{grid-column:1/-1;padding:14px 16px;border-radius:14px;background:rgba(255,90,78,.12);border:1px solid rgba(255,90,78,.4);color:#FFD6D2;font-size:14px;line-height:1.5}
+.bk-fail a{color:#F0CB7A;font-weight:800}
+.bk-ok{text-align:center;padding:0 22px 26px}
+.bk-stripe{display:flex;height:6px}.bk-stripe i{flex:1}
+.bk-thanks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0 18px}
+.bk-thanks span{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:96px;padding:12px 10px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid color-mix(in srgb,var(--c) 60%,transparent);opacity:0;transform:translateY(12px) scale(.9);animation:bkpop .5s cubic-bezier(.2,.9,.25,1.3) forwards;animation-delay:calc(var(--i)*.12s)}
+.bk-thanks em{width:32px;height:22px;border-radius:5px;box-shadow:0 0 0 2px rgba(255,255,255,.14)}
+.bk-thanks b{font:400 17px/1.15 var(--serif)}.bk-thanks small{font-size:11px;color:#A9B1C6}
+@keyframes bkpop{to{opacity:1;transform:none}}
+.bk-ok h3{margin:4px 0 8px;font:400 32px/1.1 var(--serif);opacity:0;transform:translateY(10px);animation:bkpop .6s .7s forwards}
+.bk-ok h3 i{color:var(--gold);font-style:normal}
+.bk-ok>p{color:#C4CCDD;margin:0 0 14px;opacity:0;animation:bkpop .6s .85s forwards}
+.bk-sum{list-style:none;padding:0;margin:14px auto 20px;max-width:420px;display:grid;gap:8px;text-align:left}
+.bk-sum li{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-radius:12px;background:rgba(255,255,255,.06);opacity:0;transform:translateY(8px);animation:bkpop .5s forwards;animation-delay:calc(1s + var(--i)*.1s)}
+.bk-sum li b{color:#A9B1C6;font-weight:500}
+.bk-back{border:0;border-radius:999px;padding:14px 28px;font:800 15px var(--sans);background:linear-gradient(135deg,#F0CB7A,#D4A23C);color:#1a1306;cursor:pointer}
+@media (max-width:640px){.bk{padding:0;align-items:flex-end}.bk-box{border-radius:24px 24px 0 0;max-height:94dvh}.bk-f{grid-template-columns:1fr;padding:16px}.bk-hd{padding:16px}.bk-hd h2{font-size:26px}.bk-back{width:100%}}
+@media (prefers-reduced-motion:reduce){.bk.open,.bk-box,.bk-thanks span,.bk-ok h3,.bk-ok>p,.bk-sum li{animation:none!important;opacity:1!important;transform:none!important}}
+
 /* ---- modern heritage: page headers ---- */
 .ph{position:relative;overflow:hidden;isolation:isolate}
 .ph::after{content:"";position:absolute;z-index:-1;right:-120px;top:40px;width:min(620px,70vw);aspect-ratio:1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cg fill='none' stroke='%23C9A24A' stroke-width='1.4'%3E%3Crect x='45' y='45' width='110' height='110'/%3E%3Crect x='45' y='45' width='110' height='110' transform='rotate(45 100 100)'/%3E%3Ccircle cx='100' cy='100' r='36'/%3E%3Ccircle cx='100' cy='100' r='92'/%3E%3Cpath d='M100 8v184M8 100h184M35 35l130 130M165 35 35 165' stroke-opacity='.35'/%3E%3Cpath d='M100 64l10 26 26 10-26 10-10 26-10-26-26-10 26-10z'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;opacity:.55;animation:phspin 120s linear infinite}
@@ -1764,6 +1818,100 @@ CITY_RX.unshift(
  [/^(.+) · ([^·]*\d[^·]*)$/, function(m,L){return tr(m[1],L)+' · '+m[2];}]
 );
 
+/* ---- booking modal: Web3Forms → email, mailto fallback, animated thank-you ---- */
+var BOOK_CFG={
+ /* PASTE the Web3Forms access key here (web3forms.com → enter your email → the key arrives by email).
+    While it is empty, sending shows the fallback: an email link with the request filled in, plus Telegram. */
+ key:'',
+ /* Email for the fallback link (optional; empty = the visitor's mail app asks for the address). */
+ mail:''};
+var BK={
+ title:['Bron qilish','Бронирование','Booking','预订','예약'],
+ pkg:['Paket','Пакет','Package','套餐','패키지'],date:['Sana','Дата','Date','日期','날짜'],ppl:['Necha kishi','Сколько человек','Travellers','人数','인원'],
+ name:['Ismingiz','Ваше имя','Your name','您的姓名','이름'],contact:['Telefon yoki e-mail','Телефон или e-mail','Phone or e-mail','电话或邮箱','전화 또는 이메일'],
+ org:['OTM / mamlakat','Вуз / страна','University / country','大学 / 国家','대학 / 국가'],msg:['Xabar','Сообщение','Message','留言','메시지'],
+ msgPh:['Istaklaringiz, savollaringiz…','Пожелания, вопросы…','Wishes, questions…','您的需求或问题…','요청 사항, 질문…'],
+ send:['Ariza yuborish','Отправить заявку','Send request','提交申请','신청 보내기'],sending:['Yuborilmoqda…','Отправляем…','Sending…','发送中…','보내는 중…'],
+ req:['* bilan belgilangan maydonlarni to‘ldiring','Заполните поля со звёздочкой','Please fill in the fields marked *','请填写带 * 的字段','* 표시 항목을 입력하세요'],
+ note:['Oldindan to‘lov shart emas. Operator 24 soat ichida bog‘lanadi.','Без предоплаты. Оператор свяжется в течение суток.','No prepayment. The operator will contact you within 24 hours.','无需预付。客服将在24小时内联系您。','선결제 없음. 24시간 내에 연락드립니다.'],
+ fail:['Yuborib bo‘lmadi.','Не получилось отправить.','Could not send.','发送失败。','전송하지 못했습니다.'],
+ failA:['Ariza bilan xat ochish','Открыть письмо с заявкой','Open an email with the request','打开含申请内容的邮件','신청 내용으로 메일 열기'],
+ failB:['yoki Telegram: @djavokhirmirzo, +998 90 044 09 34','или Telegram: @djavokhirmirzo, +998 90 044 09 34','or Telegram: @djavokhirmirzo, +998 90 044 09 34','或 Telegram：@djavokhirmirzo，+998 90 044 09 34','또는 텔레그램: @djavokhirmirzo, +998 90 044 09 34'],
+ ok:['Rahmat! Ariza yuborildi','Спасибо! Заявка отправлена','Thank you! Request sent','谢谢！申请已发送','감사합니다! 신청이 접수되었습니다'],
+ okP:['Jamoamiz tez orada, odatda bir kun ichida bog‘lanadi.','Команда свяжется с вами в ближайшее время, обычно в течение суток.','Our team will contact you soon, usually within a day.','我们的团队会尽快联系您，通常在一天内。','곧, 보통 하루 안에 연락드리겠습니다.'],
+ back:['Saytga qaytish','Вернуться на сайт','Back to the site','返回网站','사이트로 돌아가기'],close:['Yopish','Закрыть','Close','关闭','닫기']};
+var BK_TH=[['linear-gradient(#D90012 0 33%,#0033A0 33% 66%,#F2A800 66%)','#D90012','Շնորհակալություն',['Armaniston','Армения','Armenia','亚美尼亚','아르메니아']],
+ ['radial-gradient(circle at 55% 45%,#FEC50C 0 22%,transparent 23%),#00AFCA','#00AFCA','Рахмет',['Qozog‘iston','Казахстан','Kazakhstan','哈萨克斯坦','카자흐스탄']],
+ ['radial-gradient(circle,#FFEF00 0 24%,transparent 25%),#E8112D','#E8112D','Рахмат',['Qirg‘iziston','Кыргызстан','Kyrgyzstan','吉尔吉斯斯坦','키르기스스탄']],
+ ['radial-gradient(circle,#F8C300 0 9%,transparent 10%),linear-gradient(#CC0000 0 28%,#fff 28% 72%,#006600 72%)','#006600','Ташаккур',['Tojikiston','Таджикистан','Tajikistan','塔吉克斯坦','타지키스탄']],
+ ['linear-gradient(#0099B5 0 31%,#CE1126 31% 34%,#fff 34% 66%,#CE1126 66% 69%,#1EB53A 69%)','#1EB53A','Rahmat',['O‘zbekiston','Узбекистан','Uzbekistan','乌兹别克斯坦','우즈베키스탄']]];
+var bkState={dest:null,date:'',ppl:2,name:'',contact:'',org:'',msg:''},bkOpener=null;
+try{var _d=JSON.parse(localStorage.getItem('tstu.bookdraft')||'null');if(_d)for(var _k in _d)if(_k in bkState)bkState[_k]=_d[_k];}catch(e){}
+function bkT(k){return BK[k][curLi()];}
+function bkSave(){try{localStorage.setItem('tstu.bookdraft',JSON.stringify(bkState));}catch(e){}}
+function bkToday(){var d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);}
+function bkName(id){var t=BY[id];return t?trText(t.name.replace(/ \(.*\)/,'')):id;}
+function bkForm(){var list=T.filter(function(t){return t.id!=='tstu';});
+ return '<div class="bk-hd"><h2 id="bkTitle">'+bkT('title')+'</h2><button type="button" class="bk-x" data-bk="close" aria-label="'+bkT('close')+'">&times;</button></div>'+
+ '<form class="bk-f" novalidate>'+
+ '<div class="full" data-f="dest"><span class="bk-l" id="bkPkL">'+bkT('pkg')+' <b>*</b></span><div class="bk-pk" role="radiogroup" aria-labelledby="bkPkL">'+list.map(function(t){return '<button type="button" role="radio" data-pk="'+t.id+'" aria-pressed="'+(t.id===bkState.dest)+'" aria-checked="'+(t.id===bkState.dest)+'"><img src="'+small(photos(t.id)[0])+'" alt="" loading="lazy">'+esc(bkName(t.id))+'</button>';}).join('')+'</div></div>'+
+ '<div data-f="date"><label class="bk-l" for="bkDate">'+bkT('date')+' <b>*</b></label><input class="bk-in" id="bkDate" type="date" min="'+bkToday()+'" value="'+esc(bkState.date)+'"></div>'+
+ '<div><span class="bk-l">'+bkT('ppl')+'</span><div class="bk-st"><button type="button" data-bk="minus" aria-label="−">−</button><output id="bkPpl" aria-live="polite">'+bkState.ppl+'</output><button type="button" data-bk="plus" aria-label="+">+</button></div></div>'+
+ '<div data-f="name"><label class="bk-l" for="bkName">'+bkT('name')+' <b>*</b></label><input class="bk-in" id="bkName" autocomplete="name" value="'+esc(bkState.name)+'"></div>'+
+ '<div data-f="contact"><label class="bk-l" for="bkContact">'+bkT('contact')+' <b>*</b></label><input class="bk-in" id="bkContact" autocomplete="tel" value="'+esc(bkState.contact)+'"></div>'+
+ '<div class="full"><label class="bk-l" for="bkOrg">'+bkT('org')+'</label><input class="bk-in" id="bkOrg" value="'+esc(bkState.org)+'"></div>'+
+ '<div class="full"><label class="bk-l" for="bkMsg">'+bkT('msg')+'</label><textarea class="bk-in" id="bkMsg" placeholder="'+bkT('msgPh')+'">'+esc(bkState.msg)+'</textarea></div>'+
+ '<input class="bk-hp" type="checkbox" name="botcheck" id="bkBot" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+ '<p class="bk-msg" id="bkMsgLine">'+bkT('note')+'</p><div class="bk-fail" id="bkFail" hidden></div>'+
+ '<button class="bk-send" type="submit">'+bkT('send')+'</button></form>';}
+function bkEnsure(){var m=document.getElementById('bk');if(m)return m;m=document.createElement('div');m.id='bk';m.className='bk';m.setAttribute('data-noi18n','');
+ m.innerHTML='<div class="bk-box" role="dialog" aria-modal="true" aria-labelledby="bkTitle"></div>';document.body.appendChild(m);
+ m.addEventListener('mousedown',function(e){if(e.target===m)bkClose();});
+ m.addEventListener('input',bkRead);m.addEventListener('change',bkRead);
+ m.addEventListener('submit',function(e){e.preventDefault();bkSubmit();});
+ m.addEventListener('click',function(e){var b=e.target.closest('[data-bk],[data-pk]');if(!b)return;
+  if(b.hasAttribute('data-pk')){bkState.dest=b.getAttribute('data-pk');[].forEach.call(m.querySelectorAll('[data-pk]'),function(x){var on=x===b;x.setAttribute('aria-pressed',on);x.setAttribute('aria-checked',on);});m.querySelector('[data-f="dest"]').classList.remove('bk-err');bkSave();return;}
+  var a=b.getAttribute('data-bk');if(a==='close'||a==='back')bkClose();
+  if(a==='minus'||a==='plus'){bkState.ppl=Math.max(1,Math.min(60,bkState.ppl+(a==='plus'?1:-1)));m.querySelector('#bkPpl').textContent=bkState.ppl;bkSave();}});
+ return m;}
+function bkRead(e){var t=e.target,map={bkDate:'date',bkName:'name',bkContact:'contact',bkOrg:'org',bkMsg:'msg'};if(map[t.id]){bkState[map[t.id]]=t.value;var f=t.closest('[data-f]');if(f&&t.value.trim())f.classList.remove('bk-err');bkSave();}}
+function bkOpen(dest,opener){var m=bkEnsure();bkOpener=opener||document.activeElement;if(dest&&BY[dest]&&dest!=='tstu')bkState.dest=dest;if(!bkState.dest)bkState.dest='samarqand';
+ var box=m.querySelector('.bk-box');box.innerHTML=bkForm();m.classList.add('open');document.body.style.overflow='hidden';
+ var sel=box.querySelector('[data-pk][aria-pressed="true"]');if(sel){var pk=box.querySelector('.bk-pk');pk.scrollTop=sel.offsetTop-pk.offsetTop-8;}setTimeout(function(){var f=box.querySelector('#bkDate');if(f)f.focus({preventScroll:true});},60);}
+function bkClose(){var m=document.getElementById('bk');if(!m||!m.classList.contains('open'))return;m.classList.remove('open');document.body.style.overflow='';if(bkOpener&&bkOpener.focus)try{bkOpener.focus();}catch(e){}}
+function bkFields(){return [['Пакет',bkName(bkState.dest)],['Дата',bkState.date],['Человек',String(bkState.ppl)],['Имя',bkState.name],['Контакт',bkState.contact],['Вуз / страна',bkState.org||'—'],['Сообщение',bkState.msg||'—'],['Язык сайта',LANG],['Страница',location.href]];}
+function bkSubject(){return 'Заявка · '+bkName(bkState.dest)+' · '+bkState.name;}
+function bkSubmit(){var m=document.getElementById('bk'),bad=[];
+ if(!bkState.dest)bad.push('dest');if(!bkState.date||bkState.date<bkToday())bad.push('date');if(!bkState.name.trim())bad.push('name');if(!bkState.contact.trim())bad.push('contact');
+ [].forEach.call(m.querySelectorAll('[data-f]'),function(f){f.classList.toggle('bk-err',bad.indexOf(f.getAttribute('data-f'))>=0);});
+ var line=m.querySelector('#bkMsgLine');if(bad.length){line.textContent=bkT('req');line.style.color='#FF8A80';var f=m.querySelector('.bk-err input');if(f)f.focus();return;}
+ line.textContent=bkT('note');line.style.color='';
+ if(m.querySelector('#bkBot').checked)return;
+ var btn=m.querySelector('.bk-send');btn.disabled=true;btn.textContent=bkT('sending');m.querySelector('#bkFail').hidden=true;
+ var payload={access_key:BOOK_CFG.key,subject:bkSubject(),from_name:'TSTU Travel — '+bkState.name,botcheck:false};bkFields().forEach(function(r){payload[r[0]]=r[1];});
+ var done=function(ok){btn.disabled=false;btn.textContent=bkT('send');if(ok)bkSuccess();else bkFail();};
+ if(!BOOK_CFG.key||!window.fetch){setTimeout(function(){done(false);},500);return;}
+ fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)})
+  .then(function(r){return r.json();}).then(function(d){done(!!(d&&d.success));}).catch(function(){done(false);});}
+function bkFail(){var m=document.getElementById('bk'),box=m.querySelector('#bkFail');
+ var body=bkFields().map(function(r){return r[0]+': '+r[1];}).join('\n');
+ var href='mailto:'+BOOK_CFG.mail+'?subject='+encodeURIComponent(bkSubject())+'&body='+encodeURIComponent(body);
+ box.innerHTML=esc(bkT('fail'))+' <a href="'+href+'">'+esc(bkT('failA'))+'</a> '+esc(bkT('failB'));box.hidden=false;}
+function bkChord(){try{var A=window.AudioContext||window.webkitAudioContext;if(!A)return;var c=new A(),t=c.currentTime;[523.25,659.25,783.99].forEach(function(f,i){var o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*.06);g.gain.linearRampToValueAtTime(.035,t+i*.06+.05);g.gain.exponentialRampToValueAtTime(.0001,t+1.6);o.connect(g);g.connect(c.destination);o.start(t+i*.06);o.stop(t+1.7);});}catch(e){}}
+function bkSuccess(){var m=document.getElementById('bk'),box=m.querySelector('.bk-box'),L=curLi(),d=bkState.date;try{d=new Date(bkState.date+'T12:00').toLocaleDateString(CUR_UI.loc[L],{day:'numeric',month:'long',year:'numeric'});}catch(e){}
+ var sum=[[bkT('pkg'),bkName(bkState.dest)],[bkT('date'),d],[bkT('ppl'),String(bkState.ppl)]];
+ box.innerHTML='<div class="bk-stripe">'+BK_TH.map(function(x){return '<i style="background:'+x[1]+'"></i>';}).join('')+'</div>'+
+  '<div class="bk-hd" style="position:static;border:0;background:none;justify-content:flex-end;padding-bottom:0"><button type="button" class="bk-x" data-bk="close" aria-label="'+bkT('close')+'">&times;</button></div>'+
+  '<div class="bk-ok"><div class="bk-thanks">'+BK_TH.map(function(x,i){return '<span style="--c:'+x[1]+';--i:'+i+'"><em style="background:'+x[0]+'"></em><b>'+x[2]+'</b><small>'+x[3][L]+'</small></span>';}).join('')+'</div>'+
+  '<h3 id="bkTitle">'+esc(bkT('ok')).replace('!','<i>!</i>')+'</h3><p>'+esc(bkT('okP'))+'</p><ul class="bk-sum">'+sum.map(function(r,i){return '<li style="--i:'+i+'"><b>'+esc(r[0])+'</b>'+esc(r[1])+'</li>';}).join('')+'</ul>'+
+  '<button type="button" class="bk-back" data-bk="back">'+esc(bkT('back'))+'</button></div>';
+ if(!reduce)bkChord();var k=bkState.dest;bkState={dest:k,date:'',ppl:2,name:'',contact:'',org:'',msg:''};bkSave();var bb=box.querySelector('.bk-back');if(bb)bb.focus();}
+document.addEventListener('click',function(e){var a=e.target.closest('a[href="#bron"],[data-book]');if(!a||e.metaKey||e.ctrlKey)return;if(a.closest('#bk'))return;
+ e.preventDefault();e.stopPropagation();var r=route(),dest=a.getAttribute('data-book')||(r.indexOf('tur-')===0?r.slice(4):(state.theme!=='tstu'?state.theme:null));bkOpen(dest,a);},true);
+document.addEventListener('keydown',function(e){var m=document.getElementById('bk');if(!m||!m.classList.contains('open'))return;
+ if(e.key==='Escape'){e.preventDefault();bkClose();return;}
+ if(e.key==='Tab'){var f=[].filter.call(m.querySelectorAll('button,input:not(.bk-hp),textarea,a[href]'),function(x){return !x.disabled&&x.offsetParent!==null;});if(!f.length)return;var a=f[0],z=f[f.length-1];
+  if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus();}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus();}}});
 /* ---- languages ---- */
 var LANG=(function(){try{var s=localStorage.getItem('tstu.lang');if(s)for(var i=0;i<LANGS.length;i++)if(LANGS[i][0]===s)return s;}catch(e){}return 'uz';})();
 function langIdx(){for(var i=1;i<LANGS.length;i++)if(LANGS[i][0]===LANG)return i-1;return -1;}
